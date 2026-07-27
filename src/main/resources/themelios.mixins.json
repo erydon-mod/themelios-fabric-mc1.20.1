@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "com.oliver.erydonthemelios.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "compat.continuity.PropertiesParsingHelperMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
