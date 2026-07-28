@@ -206,6 +206,34 @@ class TextureAliasResourcePackTest {
     }
 
     @Test
+    void familyWrapperSkipsNotReadyVirtualPackOutsideFamilyNamespaces() {
+        TextureAliasTestSupport.NullStreamPack pack =
+                new TextureAliasTestSupport.NullStreamPack(
+                        "PFM-Runtime-RP",
+                        Set.of("pfm")
+                );
+
+        assertSame(pack, TextureAliasResourcePack.wrapFamilyNamespaces(pack));
+        assertEquals(0, pack.openCount());
+        pack.close();
+        assertEquals(1, pack.closeCount());
+    }
+
+    @Test
+    void nullManifestStreamIsTreatedAsMissing() {
+        TextureAliasTestSupport.NullStreamPack pack =
+                new TextureAliasTestSupport.NullStreamPack(
+                        "not-ready",
+                        Set.of(NAMESPACE)
+                );
+
+        assertSame(pack, TextureAliasResourcePack.wrap(pack, NAMESPACE));
+        assertEquals(1, pack.openCount());
+        pack.close();
+        assertEquals(1, pack.closeCount());
+    }
+
+    @Test
     void findResourcesRequiresAPathSegmentBoundary() {
         TextureAliasTestSupport.FakePack base =
                 new TextureAliasTestSupport.FakePack("prefix-boundary");

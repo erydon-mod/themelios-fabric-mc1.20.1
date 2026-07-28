@@ -281,6 +281,34 @@ final class TextureAliasTestSupport {
         }
     }
 
+    static final class NullStreamPack extends FakePack {
+        private final Set<String> namespaces;
+        private int openCount;
+
+        NullStreamPack(String name, Set<String> namespaces) {
+            super(name);
+            this.namespaces = Set.copyOf(namespaces);
+        }
+
+        int openCount() {
+            return openCount;
+        }
+
+        @Override
+        public InputSupplier<InputStream> open(ResourceType type, Identifier id) {
+            if (type != ResourceType.CLIENT_RESOURCES) {
+                return null;
+            }
+            openCount++;
+            return () -> null;
+        }
+
+        @Override
+        public Set<String> getNamespaces(ResourceType type) {
+            return type == ResourceType.CLIENT_RESOURCES ? namespaces : Set.of();
+        }
+    }
+
     static final class FakeGroupPack extends GroupResourcePack {
         FakeGroupPack(ResourcePack... packs) {
             super(ResourceType.CLIENT_RESOURCES, new ArrayList<>(List.of(packs)));
