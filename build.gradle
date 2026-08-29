@@ -37,11 +37,6 @@ def idMigrationTool = file('tools/id_migration.py')
 def idMigrationManifest = file('src/main/resources/data/themelios/id_migration.tsv')
 def idMigrationReport = layout.buildDirectory.file('reports/id-migration/source-audit.json')
 
-def continuityJar = file('libs/continuity-3.0.0+1.20.1.jar')
-if (!continuityJar.exists()) {
-    throw new GradleException("Missing Continuity jar: ${continuityJar}")
-}
-
 repositories {
     maven { url = 'https://maven.fabricmc.net/' }
     maven { url = 'https://maven.shedaniel.me/' }
@@ -64,8 +59,6 @@ dependencies {
     mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
-    modCompileOnly files(continuityJar)
-    modLocalRuntime files(continuityJar)
     modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:12.1.785"
     modCompileOnly("mezz.jei:jei-1.20.1-fabric:15.16.2.73") {
         transitive = false
@@ -92,9 +85,10 @@ loom {
     }
 }
 
-tasks.named('remapJar') {
-    nestedJars.from continuityJar
-    addNestedDependencies = true
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

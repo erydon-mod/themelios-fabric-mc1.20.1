@@ -13,8 +13,10 @@ applicable copyright or other rights.
 "Product name" means the name shown in the Software's included mod or pack
 metadata.
 
-Third-party software and assets are excluded from this licence. They remain
-available under the licences identified in their own notices or licence files.
+Material that Oliver does not own is not covered by this licence. If an
+official source or release distribution includes separately licensed material,
+the applicable terms are identified in its own licence or attribution notice.
+This safeguard does not mean that any particular optional component is included.
 
 2. Permission to use
 
@@ -39,7 +41,7 @@ modpack only when all of the following are true:
 - the modpack is free to download and use;
 - no payment, subscription, donation, or paid early access is required to
   obtain the Software;
-- this licence and all third-party notices remain intact;
+- this licence and any separate licence or attribution notices remain intact;
 - the modpack credits the product as described in section 2; and
 - the modpack links to an official distribution page when reasonably possible.
 
@@ -58,7 +60,7 @@ Without Oliver's prior written permission, you may not:
 - distribute a modified version or derivative work;
 - copy code, textures, models, audio, branding, or other assets into another
   project; or
-- remove or obscure copyright, attribution, licence, or third-party notices.
+- remove or obscure copyright, attribution, or licence notices.
 
 Monetised gameplay videos and livestreams are not treated as a sale of the
 Software, provided they do not distribute the Software or its assets and the
